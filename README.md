@@ -77,14 +77,23 @@ The application workflow starts at the **Discover Dashboard**, where users can q
 
 ---
 
-## 4. Screenshots
+## 4. Screenshots & Design Mockups
 
-| Discover Screen | Faculties Browser | Faculty Details | Campus Locations |
-| :---: | :---: | :---: | :---: |
-| *Placeholder* | *Placeholder* | *Placeholder* | *Placeholder* |
-| `docs/screenshots/discover.png` | `docs/screenshots/faculties.png` | `docs/screenshots/faculty_details.png` | `docs/screenshots/location.png` |
+This section showcases the UI design mockups alongside the implemented Android application screens.
 
-> 💡 **Note for Contributors:** When adding screenshots, place the image files in the `docs/screenshots/` directory and update the relative paths above.
+### 🎨 UI/UX Design Mockups
+The initial design framework and flow covering Discover, Faculties, Faculty Details, and Department Details:
+
+![Design Mockups](docs/screenshots/design_mockup.png)
+
+### 📱 Implemented Application Screens
+Real screenshots captured from the running Android application:
+
+| Discover Dashboard | Faculties Browser | Campus Locations |
+| :---: | :---: | :---: |
+| ![Discover Screen](docs/screenshots/ui_discover.png) | ![Faculties Screen](docs/screenshots/ui_faculties.png) | ![Location Screen](docs/screenshots/ui_location.png) |
+
+> 💡 **Note:** All screenshot image assets are stored in the `docs/screenshots/` directory.
 
 ---
 
