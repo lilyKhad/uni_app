@@ -1,11 +1,11 @@
-# 🎓 UniApp — UMBB University Guide
+# 🎓 UniApp: UMBB University Guide
 
-[![Android CI](https://img.shields.io/badge/Android-API%2024%2B-green.svg)](https://developer.android.com)
+[![Android](https://img.shields.io/badge/Android-API%2024%2B-green.svg)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9%2B-purple.svg)](https://kotlinlang.org)
 [![Material Design 3](https://img.shields.io/badge/Material-3-blue.svg)](https://m3.material.io)
-[![License](https://img.shields.io/badge/License-None-lightgrey.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-Unspecified-lightgrey.svg)](#13-license)
 
-**UniApp** is a comprehensive, modern Android application developed to serve as an interactive campus and academic guide for **Université M'Hamed Bougara de Boumerdès (UMBB)**. It provides students, faculty members, prospective applicants, and visitors with instant access to faculties, academic departments, study specialties, campus locations, contact details, and bilingual support.
+**UniApp** is a native Android application that serves as an interactive campus and academic guide for **Université M'Hamed Bougara de Boumerdès (UMBB)**. It gives students, faculty members, prospective applicants, and visitors instant access to faculties, departments, specialties, campus locations, contact details, and bilingual (English / Arabic) support.
 
 ---
 
@@ -14,7 +14,7 @@
 - [1. Project Title and Introduction](#1-project-title-and-introduction)
 - [2. Project Overview](#2-project-overview)
 - [3. Features](#3-features)
-- [4. Screenshots](#4-screenshots)
+- [4. Screenshots](#4-screenshots--design-mockups)
 - [5. Technologies and Tools](#5-technologies-and-tools)
 - [6. Project Architecture](#6-project-architecture)
 - [7. Application Workflow](#7-application-workflow)
@@ -29,235 +29,228 @@
 
 ## 1. Project Title and Introduction
 
-* **Project Name:** UniApp (UMBB University Guide)
-* **Description:** A native Android application designed to navigate the academic structure, campuses, and contact resources of Université M'Hamed Bougara de Boumerdès (UMBB).
-* **Main Purpose:** Simplify campus navigation and provide structured academic information (faculties, departments, specialties) in both English and Arabic with seamless dark/light mode support.
-* **Problem It Solves:** Eliminates fragmentation in accessing university information by consolidating faculty directories, department details, campus geolocation, and administrative contact channels into a single, intuitive mobile interface.
-* **Target Users:** Current UMBB students, prospective university applicants, faculty members, academic staff, and campus visitors.
+| | |
+| :--- | :--- |
+| **Project Name** | UniApp (UMBB University Guide) |
+| **Description** | A native Android app that helps users navigate the academic structure, campuses, and contact resources of UMBB. |
+| **Main Purpose** | Simplify campus navigation and present structured academic information (faculties, departments, specialties) in English and Arabic, with dark and light mode support. |
+| **Problem It Solves** | University information is scattered across many sources. UniApp brings faculty directories, department details, campus geolocation, and administrative contacts into one mobile interface. |
+| **Target Users** | Current UMBB students, prospective applicants, faculty and academic staff, and campus visitors. |
 
 ---
 
 ## 2. Project Overview
 
-UniApp is built with a clean, modular architecture centered around dedicated Activities for discovery, browsing, detailed inspection, geolocation, and localization. 
+UniApp is built with a clean, modular, Activity-based architecture. Each Activity handles one part of the experience: discovery, browsing, detailed inspection, campus geolocation, and language management.
 
-The application workflow starts at the **Discover Dashboard**, where users can quickly search for academic resources, explore faculties and departments, view campus maps, or switch languages and themes instantly. Navigation between core sections is facilitated through a persistent bottom navigation bar and intuitive card-based shortcuts.
+The journey starts at the **Discover Dashboard**, where users can search for academic resources, explore faculties and departments, open campus maps, or switch language and theme instantly. Core sections are reachable from a persistent bottom navigation bar and card-based shortcuts.
 
 ---
 
 ## 3. Features
 
 ### 🏛️ Discover Dashboard
-- **Quick Search Bar:** Instantly jump into faculty and department searches.
-- **Featured Navigation Cards:** Quick-access cards for Faculties, Departments, and Campus Locations.
-- **Persistent Bottom Navigation:** Seamless switching between Discover, Faculties, and Locations.
+- **Quick search bar** to jump straight into faculty and department searches.
+- **Featured navigation cards** for Faculties, Departments, and Campus Locations.
+- **Persistent bottom navigation** between Discover, Faculties, and Locations.
 
 ### 📚 Faculties & Departments Browser
-- **Tabbed Interface:** Switch effortlessly between browsing all Faculties and all Departments.
-- **Real-time Search Filtering:** Filter faculties and departments dynamically as you type.
-- **Grid & List Layouts:** Clean RecyclerView implementations utilizing Material Design card components.
+- **Tabbed interface** to switch between all faculties and all departments.
+- **Real-time search filtering** that updates as you type.
+- **RecyclerView lists** built with Material Design card components.
 
 ### 🔍 Detailed Faculty & Department Views
-- **Comprehensive Descriptions:** Detailed overviews of faculty missions and department focus areas.
-- **Specialties List:** View academic specialties associated with each department.
-- **Direct Communication Actions:** Integrated dialer (`ACTION_DIAL`), SMS (`ACTION_SENDTO`), and email (`mailto:`) intents leveraging official faculty contact data.
-- **Campus Geolocation:** One-tap integration to open campus locations on external map applications.
+- **Descriptions** of faculty missions and department focus areas.
+- **Specialties list** for each department.
+- **Direct contact actions** using the dialer (`ACTION_DIAL`), SMS (`ACTION_SENDTO`), and email (`mailto:`) intents, populated with official contact data.
+- **One-tap map opening** for campus locations in an external map app.
 
 ### 📍 Campus Locations & Maps
-- **Campus Directory:** View cards for all UMBB campuses (North, South, West, Boudouaou) along with the faculties located in each.
-- **Interactive Map Integration:** Open specific campus coordinates or the main university map query via `MapHelper`.
+- **Campus directory** with cards for each UMBB campus (North, South, West, Boudouaou) and the faculties located there.
+- **Map integration** that opens campus coordinates or the main university map through `MapHelper`.
 
 ### 🌐 Bilingual Support (English & Arabic)
-- **Instant Language Switching:** Seamlessly toggle between English and Arabic using Android 13+ App Locales (`AppCompatDelegate.setApplicationLocales`).
-- **Full RTL Support:** Automatic right-to-left UI layout mirroring when Arabic is selected.
+- **Instant language switching** using Android 13+ App Locales (`AppCompatDelegate.setApplicationLocales`).
+- **Full RTL support**, with the layout mirrored automatically when Arabic is selected.
 
-### 🌙 Dark & Light Mode Toggle
-- **Instant Theme Switching:** Toggle between Light and Dark themes on the fly.
-- **Persistence:** User theme preferences are saved locally using `SharedPreferences`.
+### 🌙 Dark & Light Mode
+- **Instant theme switching** between Light and Dark.
+- **Persistence:** theme preferences are saved locally with `SharedPreferences`.
 
 ---
 
 ## 4. Screenshots & Design Mockups
 
-This section showcases the UI design mockups alongside the implemented Android application screens.
-
 ### 🎨 UI/UX Design Mockups
-The initial design framework and flow covering Discover, Faculties, Faculty Details, and Department Details:
+The initial design covering Discover, Faculties, Faculty Details, and Department Details:
 
-![Design Mockups](docs/screenshots/design_mockup.png)
+![Design Mockups](app/src/main/res/mipmap-xxxhdpi/figma.png)
 
 ### 📱 Implemented Application Screens
-Real screenshots captured from the running Android application:
+Screenshots captured from the running Android app:
 
 | Discover Dashboard | Faculties Browser | Campus Locations |
 | :---: | :---: | :---: |
-| ![Discover Screen](docs/screenshots/ui_discover.png) | ![Faculties Screen](docs/screenshots/ui_faculties.png) | ![Location Screen](docs/screenshots/ui_location.png) |
-
-> 💡 **Note:** All screenshot image assets are stored in the `docs/screenshots/` directory.
+| ![Discover Screen](app/src/main/res/mipmap-xxxhdpi/discover.png) | ![Faculties Screen](app/src/main/res/mipmap-xxxhdpi/faculties.png) | ![Location Screen](app/src/main/res/mipmap-xxxhdpi/location.png) |
 
 ---
 
 ## 5. Technologies and Tools
 
-UniApp is engineered using modern Android development best practices and robust libraries:
-
 | Category | Technology / Library | Version | Description |
 | :--- | :--- | :--- | :--- |
 | **Language** | Kotlin | 1.9+ | Primary programming language |
-| **Framework** | Android SDK / AndroidX | API 24+ (Min) / 37 (Target/Compile) | Core Android platform APIs |
+| **Platform** | Android SDK / AndroidX | Min API 24 / Target & Compile 37 | Core Android platform APIs |
 | **UI Library** | Material Design 3 | 1.14.0 | Material components, cards, buttons, bottom navigation |
-| **UI Layouts** | ConstraintLayout | 2.2.2 | Flexible and responsive view hierarchies |
-| **Activity APIs** | Activity KTX | 1.13.0 | Kotlin extensions for Activity lifecycle and view model support |
-| **AppCompat** | AndroidX AppCompat | 1.8.0 | Backward-compatible UI components & App Locales support |
-| **Build System** | Gradle (Kotlin DSL) | 9.5.1 (AGP) | Modern Gradle configuration with Version Catalogs (`libs.versions.toml`) |
-| **Environment** | Android Studio | Latest | Integrated Development Environment |
+| **Layouts** | ConstraintLayout | 2.2.2 | Flexible, responsive view hierarchies |
+| **Activity APIs** | Activity KTX | 1.13.0 | Kotlin extensions for the Activity lifecycle |
+| **Compatibility** | AndroidX AppCompat | 1.8.0 | Backward-compatible components and App Locales support |
+| **Build System** | Gradle (Kotlin DSL) | AGP 9.5.1 | Gradle configuration with Version Catalogs (`libs.versions.toml`) |
+| **IDE** | Android Studio | Latest | Integrated development environment |
 
 ---
 
 ## 6. Project Architecture
 
-The project follows a clean MVC/Activity-based architecture organized into standard Android packages (`com.example.uniapp`).
+The project follows an Activity-based structure inside the `com.example.uniapp` package.
 
-### Directory Structure Tree
+### Directory Structure
 ```text
 uniApp/
 ├── app/
 │   ├── build.gradle.kts
-│   └── src/
-│       └── main/
-│           ├── AndroidManifest.xml
-│           ├── java/com/example/uniapp/
-│           │   ├── DepartmentAdapter.kt
-│           │   ├── DepartmentDetailsActivity.kt
-│           │   ├── DiscoverActivity.kt
-│           │   ├── FacultiesActivity.kt
-│           │   ├── FacultyAdapter.kt
-│           │   ├── FacultyDetailsActivity.kt
-│           │   ├── LanguageActivity.kt
-│           │   ├── LanguageHelper.kt
-│           │   ├── LocationActivity.kt
-│           │   ├── MapHelper.kt
-│           │   └── UmbbData.kt
-│           └── res/
-│               ├── drawable/          # Custom vectors, selectors, and backgrounds
-│               ├── layout/            # XML layout files for activities and list items
-│               ├── menu/              # Bottom navigation menu definitions
-│               ├── values/            # English strings, colors, themes, styles
-│               ├── values-ar/         # Arabic localized strings
-│               └── values-night/      # Dark mode overrides
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/example/uniapp/
+│       │   ├── DepartmentAdapter.kt
+│       │   ├── DepartmentDetailsActivity.kt
+│       │   ├── DiscoverActivity.kt
+│       │   ├── FacultiesActivity.kt
+│       │   ├── FacultyAdapter.kt
+│       │   ├── FacultyDetailsActivity.kt
+│       │   ├── LanguageActivity.kt
+│       │   ├── LanguageHelper.kt
+│       │   ├── LocationActivity.kt
+│       │   ├── MapHelper.kt
+│       │   └── UmbbData.kt
+│       └── res/
+│           ├── drawable/     # Vectors, selectors, backgrounds
+│           ├── layout/       # Activity and list item layouts
+│           ├── menu/         # Bottom navigation menu
+│           ├── mipmap-xxxhdpi/ # Design mockup and screen captures
+│           ├── values/       # English strings, colors, themes, styles
+│           ├── values-ar/    # Arabic strings
+│           └── values-night/ # Dark mode overrides
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── gradle.properties
 ```
 
-### Core Components & Responsibilities
-- **`DiscoverActivity`**: Main entry point and dashboard.
-- **`FacultiesActivity`**: Tabbed browser for faculties and departments with real-time search filtering.
-- **`FacultyDetailsActivity`**: Detailed view displaying faculty description, contact buttons, and departmental listing.
-- **`DepartmentDetailsActivity`**: Detailed view displaying department information and academic specialties.
+### Core Components
+- **`DiscoverActivity`**: Entry point and dashboard.
+- **`FacultiesActivity`**: Tabbed browser for faculties and departments, with real-time filtering.
+- **`FacultyDetailsActivity`**: Faculty description, contact buttons, and list of departments.
+- **`DepartmentDetailsActivity`**: Department information and academic specialties.
 - **`LocationActivity`**: Campus overview and map integration.
-- **`LanguageActivity`**: Standalone language management stub.
-- **`UmbbData`**: Static data repository storing UMBB faculties, departments, specialties, and campus details.
-- **`LanguageHelper`**: Utility object managing runtime language switching and highlight states.
-- **`MapHelper`**: Utility object handling geographic map query intents.
+- **`LanguageActivity`**: Language management screen (currently a stub).
+- **`UmbbData`**: Static data repository for faculties, departments, specialties, and campuses.
+- **`LanguageHelper`**: Runtime language switching and highlight states.
+- **`MapHelper`**: Builds geographic map query intents.
 
 ---
 
 ## 7. Application Workflow
 
-The following flowchart illustrates the user navigation flow across the application screens:
-
 ```mermaid
 graph TD
-    A[DiscoverActivity <br/> Dashboard] -->|Tap Faculties / Search| B[FacultiesActivity <br/> Faculties & Departments]
-    A -->|Tap Location / View Map| C[LocationActivity <br/> Campuses & Maps]
-    B -->|Select Faculty| D[FacultyDetailsActivity <br/> Faculty Info & Departments]
-    B -->|Select Department| E[DepartmentDetailsActivity <br/> Department Info & Specialties]
+    A[DiscoverActivity<br/>Dashboard] -->|Faculties / Search| B[FacultiesActivity<br/>Faculties & Departments]
+    A -->|Location / View Map| C[LocationActivity<br/>Campuses & Maps]
+    B -->|Select Faculty| D[FacultyDetailsActivity<br/>Faculty Info & Departments]
+    B -->|Select Department| E[DepartmentDetailsActivity<br/>Department Info & Specialties]
     D -->|Select Department| E
-    C -->|Select Campus| F[External Map App <br/> Geolocation Intent]
-    A -->|Toggle Theme / Language| A
-    B -->|Toggle Theme / Language| B
-    D -->|Toggle Theme / Language| D
-    E -->|Toggle Theme / Language| E
-    C -->|Toggle Theme / Language| C
+    C -->|Select Campus| F[External Map App<br/>Geolocation Intent]
 ```
+
+Theme and language can be toggled from any screen through the top app bar.
 
 ---
 
 ## 8. Installation and Setup
 
-Follow these steps to set up and run UniApp locally on your machine:
-
 ### Prerequisites
 - **Android Studio** (Hedgehog / Iguana or newer recommended)
 - **JDK 11** or higher
-- **Android SDK** (Compile SDK 37, Min SDK 24)
-- Physical Android device (Android 7.0+) or Android Emulator
+- **Android SDK** with Compile SDK 37 and Min SDK 24
+- A physical Android device (Android 7.0+) or an Android Emulator
 
-### Step-by-Step Instructions
+### Steps
 
-1. **Clone the Repository**
+1. **Clone the repository**
    ```bash
    git clone https://github.com/lilyKhad/uni_app.git
    ```
 
-2. **Open in Android Studio**
-   - Launch Android Studio.
-   - Select **Open** and choose the cloned `uni_app` root folder.
+2. **Open the project in Android Studio**
+   - Select **Open** and choose the cloned `uni_app` folder.
 
-3. **Synchronize Gradle**
-   - Allow Android Studio to automatically download dependencies and synchronize Gradle files. Alternatively, click **File > Sync Project with Gradle Files**.
+3. **Sync Gradle**
+   - Let Android Studio download dependencies, or run **File > Sync Project with Gradle Files**.
 
-4. **Configure an Emulator / Device**
-   - Open the **Device Manager** in Android Studio.
-   - Create or launch a Virtual Device (API 24 or higher recommended).
-   - Alternatively, connect a physical Android device with USB Debugging enabled.
+4. **Set up a device**
+   - Open **Device Manager** and create or launch a virtual device (API 24 or higher).
+   - Or connect a physical device with USB debugging enabled.
 
-5. **Build and Run**
-   - Click the **Run 'app'** button (▶) in the toolbar or press `Shift + F10`.
+5. **Build and run**
+   - Click **Run 'app'** (▶) or press `Shift + F10`.
 
 ---
 
 ## 9. Usage Guide
 
-1. **Launching the App:** The app opens to the **Discover Dashboard** (`DiscoverActivity`), presenting quick search, featured cards, and map links.
-2. **Browsing Faculties & Departments:** Tap on **Faculties** or **Departments** to open `FacultiesActivity`. Use the search bar to filter items instantly.
-3. **Viewing Details:** Tap any faculty card to view its description, contact phone/email, and associated departments. Tap any department to see its specialties.
-4. **Contacting Facilities:** In the Faculty or Department details screen, tap the Call, SMS, or Email buttons to launch your device's native communication apps.
-5. **Checking Locations:** Tap **Location** in the bottom navigation bar to view all UMBB campuses and tap cards to open map directions.
-6. **Switching Language & Theme:** Tap the language switcher (EN / العربية) or the theme toggle icon in the top app bar of any screen to instantly switch languages or toggle dark/light mode.
+1. **Launch the app.** It opens on the **Discover Dashboard**, with search, featured cards, and map links.
+2. **Browse faculties and departments.** Tap **Faculties** or **Departments** to open `FacultiesActivity`, then use the search bar to filter.
+3. **View details.** Tap a faculty to see its description, phone, email, and departments. Tap a department to see its specialties.
+4. **Contact a faculty.** On a details screen, tap the Call, SMS, or Email button to open your device's native app.
+5. **Check locations.** Tap **Location** in the bottom navigation to see all campuses, then tap a card to open directions.
+6. **Change language or theme.** Use the language switch (EN / العربية) or the theme icon in the top app bar.
 
 ---
 
 ## 10. Localization
 
-UniApp supports bilingual localization for English and Arabic:
-- **English (Default):** Located in `app/src/main/res/values/strings.xml`.
-- **Arabic (`ar`):** Located in `app/src/main/res/values-ar/strings.xml`.
-- **Mechanism:** Leverages Android's native `AppCompatDelegate.setApplicationLocales` for dynamic, zero-restart language switching with full RTL layout support.
+UniApp is bilingual, with English and Arabic support:
+- **English (default):** `app/src/main/res/values/strings.xml`
+- **Arabic (`ar`):** `app/src/main/res/values-ar/strings.xml`
+- **Mechanism:** Android's `AppCompatDelegate.setApplicationLocales`, which switches language at runtime without restarting the app and supports full RTL layout.
 
 ---
 
 ## 11. Team and Contributors
 
-- **Project Author / Maintainer:** [lilyKhad](https://github.com/lilyKhad)
-- **Institution:** Université M'Hamed Bougara de Boumerdès (UMBB)
+UniApp was built by the following contributors:
 
-> Want to contribute? Pull requests and suggestions are welcome! Please feel free to open an issue or submit a PR.
+| Photo | Name | GitHub | Role |
+| :---: | :--- | :--- | :--- |
+| <img src="https://github.com/lilyKhad.png" width="60" alt="lilyKhad"/> | Khadidja Bourzama | [@lilyKhad](https://github.com/lilyKhad) | Project Author & Maintainer |
+| <img src="https://github.com/Hania-Ziane.png" width="60" alt="Hania-Ziane"/> | Ziane Hania | [@Hania-Ziane](https://github.com/Hania-Ziane) | Contributor |
+| <img src="https://github.com/Ryry205.png" width="60" alt="Ryry205"/> | Ryry205 | [@Ryry205](https://github.com/Ryry205) | Contributor |
+
+**Institution:** Université M'Hamed Bougara de Boumerdès (UMBB)
+
+> 🤝 Want to contribute? Pull requests and suggestions are welcome. Please open an issue or submit a PR.
 
 ---
 
 ## 12. Future Improvements
 
-The following enhancements are planned for future releases:
-- [ ] **Favorites & Bookmarks:** Allow users to bookmark frequently accessed faculties, departments, or courses.
-- [ ] **Interactive Campus Map:** Integrate Google Maps SDK directly inside `LocationActivity` for in-app navigation.
-- [ ] **Student Schedule & Timetable:** Add a personalized class schedule and exam timetable tracker.
-- [ ] **Offline Caching:** Implement local Room database caching for faster offline loading of university directories.
-- [ ] **Push Notifications:** Send important announcements, events, and deadline alerts to users.
+- [ ] **Favorites & bookmarks:** Save frequently accessed faculties, departments, or courses.
+- [ ] **Interactive campus map:** Integrate the Google Maps SDK in `LocationActivity` for in-app navigation.
+- [ ] **Student schedule & timetable:** Personal class schedule and exam timetable tracker.
+- [ ] **Offline caching:** Local Room database for faster offline access to university directories.
+- [ ] **Push notifications:** Announcements, events, and deadline alerts.
 
 ---
 
 ## 13. License
 
-This project is licensed under no specific license (**All Rights Reserved / Unspecified**). Please contact the repository owner for permissions regarding commercial use or redistribution.
+This project currently has no specific license (**All Rights Reserved / Unspecified**). Please contact the repository owner for permission regarding commercial use or redistribution.
